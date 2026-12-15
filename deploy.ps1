@@ -9,7 +9,7 @@ param(
   [string]$Name = 'CLIPORA'
 )
 
-$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Continue'
 Set-Location (Split-Path -Parent $MyInvocation.MyCommand.Path)
 
 gh auth status 2>&1 | Out-Null
@@ -26,7 +26,7 @@ if (-not (Test-Path '.git')) {
 }
 
 # repo remote
-gh repo view "$user/$Repo" 2>$null | Out-Null
+gh api "repos/$user/$Repo" 2>$null | Out-Null
 if ($LASTEXITCODE -ne 0) {
   Write-Host "buat : $user/$Repo"
   gh repo create "$Repo" --public --source . --remote origin --push --description $Name
