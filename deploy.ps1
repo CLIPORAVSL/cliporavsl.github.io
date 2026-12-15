@@ -5,7 +5,7 @@
 #   powershell -ExecutionPolicy Bypass -File .\deploy.ps1 -Repo clipora -Name "CLIPORA"
 #
 param(
-  [string]$Repo = 'clipora',
+  [string]$Repo = 'cliporavsl.github.io',
   [string]$Name = 'CLIPORA'
 )
 
